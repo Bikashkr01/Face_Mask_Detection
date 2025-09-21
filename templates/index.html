@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Mask Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Face Mask Detection</h1>
+            <p class="subtitle">Real-time face mask detection using AI</p>
+        </header>
+
+        <div class="main-content">
+            <div class="video-container">
+                <div class="video-wrapper" id="video-wrapper">
+                    <img id="video-feed" src="" alt="Video Feed">
+                    <div class="scanning-overlay">
+                        <div class="scanning-line"></div>
+                    </div>
+                    <div class="drop-zone" id="drop-zone">
+                        <div class="drop-message">
+                            <span class="drop-icon">📁</span>
+                            <p>Drop image here or click Upload</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="start-btn" class="btn start-btn">
+                        <span class="btn-icon">▶️</span>
+                        Start Detection
+                    </button>
+                    <button id="stop-btn" class="btn stop-btn" disabled>
+                        <span class="btn-icon">⏹️</span>
+                        Stop Detection
+                    </button>
+                    <button id="upload-btn" class="btn upload-btn">
+                        <span class="btn-icon">📁</span>
+                        Upload Image
+                    </button>
+                    <button id="reset-btn" class="btn reset-btn">
+                        <span class="btn-icon">🔄</span>
+                        Reset Stats
+                    </button>
+                    <input type="file" id="file-input" accept="image/*" style="display: none;">
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stats-box">
+                    <h3 class="stats-title">📊 Detection Statistics</h3>
+                    <div class="stat">
+                        <span class="stat-label">Status:</span>
+                        <span id="status" class="stat-value">Not Started</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">👥 Faces Detected:</span>
+                        <span id="faces-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">✅ With Mask:</span>
+                        <span id="with-mask" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">❌ Without Mask:</span>
+                        <span id="without-mask" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">📈 Mask Rate:</span>
+                        <span id="accuracy" class="stat-value">0%</span>
+                    </div>
+                </div>
+
+                <div class="results-box">
+                    <h3 class="stats-title">Latest Results</h3>
+                    <div id="results-list">
+                        <div class="empty-result">No detections yet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>How to Use This Application</h3>
+            <ol>
+                <li>Click "Start Detection" to begin real-time face mask detection using your webcam</li>
+                <li>Click "Stop Detection" to stop the webcam feed</li>
+                <li>Click "Upload Image" to analyze a specific image file</li>
+                <li>View results in the statistics panel and latest results section</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
